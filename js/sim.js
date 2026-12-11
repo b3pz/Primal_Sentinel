@@ -483,7 +483,7 @@ function collectItems(S, p, px, py, rx, ry, pz = 0) {
       if (d.score) { p.score += d.score; floatText(S, p.x, p.y - 170, `+${d.score}`, '#ffd76a'); }
       if (d.team) S.team = Math.min(100, S.team + d.team);
       if (d.sigil) { if (!S.sigils.includes(it.sigil)) S.sigils.push(it.sigil); p.score += 2000; ev(S, { t: 'pop', x: Math.round(p.x), y: Math.round(p.y - 210 - p.z), s: `SIGILLO ${S.sigils.length}/3`, c: '#ffd35a', big: 1 }); sfx(S, 'team'); }
-      if (it.type === 'coin') S.coins++;
+      if (it.type === 'coin') { S.coins++; if (Game.mode !== 'demo') window.b3pzChallenge?.(); }
       if (it.type === 'gem') S.coins += 3;
       if (d.sigil) S.coins += 3;
       if (d.ammo) { p.ammo = Math.min(p.ammoMax || 20, p.ammo + d.ammo); floatText(S, p.x, p.y - 170, `+${d.ammo} COLPI`, '#bfe6ff'); sfx(S, 'reload'); }
